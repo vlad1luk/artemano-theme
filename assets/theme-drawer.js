@@ -4,7 +4,7 @@ import { isClickedOutside, lockScroll, onAnimationEnd, unlockScroll } from '@the
 import { getScrollTop, scrollTo } from '@theme/scroll-container';
 
 /** Viewport width below which the drawer opens as a modal overlay (no squeeze). */
-const MODAL_BREAKPOINT = 990;
+const MODAL_BREAKPOINT = 1600; // Artemano : sous 1600px, panneau par-dessus la page (pas de page écrasée)
 
 /**
  * A drawer that opens from the right side.
