@@ -1339,3 +1339,22 @@ button.shopify-payment-button__button--unbranded {
 .product-form-buttons .accelerated-checkout-block {
   flex: 1 0 100%;
 }
+
+/* Tablettes tactiles (iPad) : Horizon passe en mode « tiroir » et la colonne centrale perd sa largeur,
+   ce qui coupait le menu des pièces à gauche. On redonne toute la largeur au menu, centré. */
+@media screen and (min-width: 750px) {
+  #header-component .header__row--bottom .artemano-nav {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  #header-component .header__row--bottom .artemano-nav__list {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #header-component .header__row--bottom .artemano-nav__link {
+    white-space: nowrap;
+  }
+}
