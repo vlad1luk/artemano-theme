@@ -1336,6 +1336,6 @@ button.shopify-payment-button__button--unbranded {
 
 /* Fiche produit : le bouton « Acheter maintenant » passe sur sa propre ligne
    pour ne plus écraser « Ajouter au panier » */
-.product-form-buttons .accelerated-checkout-block {
+.shopify-product-form .product-form-buttons > .accelerated-checkout-block {
   flex: 1 0 100%;
 }
