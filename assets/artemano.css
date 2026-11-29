@@ -1333,3 +1333,9 @@ button.shopify-payment-button__button--unbranded {
     font-size: 0.8125rem !important;
   }
 }
+
+/* Fiche produit : le bouton « Acheter maintenant » passe sur sa propre ligne
+   pour ne plus écraser « Ajouter au panier » */
+.product-form-buttons .accelerated-checkout-block {
+  flex: 1 0 100%;
+}
