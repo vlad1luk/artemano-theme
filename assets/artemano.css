@@ -308,8 +308,8 @@ html:root {
   }
 
   /* Le compteur est affiché en "(1)" à côté du texte : pas de trou dans l'icône */
-  .header-actions--text .header-actions__cart-icon--has-cart svg,
-  [dir='rtl'] .header-actions--text .header-actions__cart-icon--has-cart svg {
+  .header .header-actions--text .header-actions__cart-icon.header-actions__cart-icon--has-cart svg,
+  [dir='rtl'] .header .header-actions--text .header-actions__cart-icon.header-actions__cart-icon--has-cart svg {
     mask: none;
     -webkit-mask: none;
   }
