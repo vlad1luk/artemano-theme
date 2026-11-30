@@ -20,7 +20,7 @@
         "left_button_label": "Shop",
         "left_button_link": "/collections/all",
         "left_button2_label": "Find a store",
-        "left_button2_link": "",
+        "left_button2_link": "shopify://pages/notre-magasin",
         "right_eyebrow": "Offer",
         "right_title": "New this season",
         "right_button_label": "See the offer",
