@@ -220,7 +220,7 @@
           "type": "faq",
           "settings": {
             "question": "How does delivery work?",
-            "answer": "<p>Pickup is free at our Longueuil store. Home delivery is $175 within 30 km, then $3 per additional km, and free within 30 km for purchases of $3,000 or more. <a href=\"/pages/livraison\">See delivery details</a>.</p>"
+            "answer": "<p>Pickup is free at our Longueuil store. Home delivery is available, and delivery costs are calculated at checkout based on your address. <a href=\"/pages/livraison\">See delivery details</a>.</p>"
           }
         },
         "f3": {
