@@ -15,10 +15,10 @@
       "type": "artemano-utility-bar",
       "settings": {
         "menu": "artemano-utilitaire",
-        "announcement": "Free pickup at our Longueuil store",
+        "announcement": "Happy holidays! Free pickup at our Longueuil store",
         "announcement_link": "",
-        "background_color": "#4A3426",
-        "text_color": "#F7F3EC"
+        "background_color": "#0E1A2E",
+        "text_color": "#E9D7A8"
       }
     },
     "header_section": {
