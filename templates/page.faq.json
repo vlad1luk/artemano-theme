@@ -30,7 +30,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you deliver to my home?",
-            "answer": "<p>Yes. We deliver from our Longueuil store, and delivery costs are calculated at checkout based on your address. <a href=\"/pages/livraison\">See delivery and pickup</a>.</p>"
+            "answer": "<p>Yes. Delivery within 30 km of our Longueuil store is $175, and free from $3,000. Beyond 30 km, call us for a quote. <a href=\"/pages/livraison\">See delivery and pickup</a>.</p>"
           }
         },
         "q2": {

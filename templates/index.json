@@ -46,7 +46,7 @@
           "settings": {
             "icon": "truck",
             "title": "Home delivery",
-            "detail": "Costs calculated at checkout",
+            "detail": "$175 within 30 km, free from $3,000",
             "link": "/pages/livraison"
           }
         },
@@ -63,7 +63,7 @@
           "settings": {
             "icon": "shield",
             "title": "Warranty",
-            "detail": "Details to be confirmed"
+            "detail": "1 year against manufacturing defects"
           }
         },
         "g4": {

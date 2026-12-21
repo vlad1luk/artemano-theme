@@ -311,7 +311,7 @@
                     "deliv": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Free pickup at our Longueuil store.</p><p>Home delivery available. Delivery costs are calculated at checkout based on your address.</p><p><a href=\"/pages/livraison\">See delivery details</a></p>",
+                        "text": "<p>Free pickup at our Longueuil store.</p><p>Home delivery within 30 km: $175, free on orders of $3,000 or more.</p><p>Beyond 30 km: call us at <a href=\"tel:+14503210565\">450 321-0565</a> for a quote before you order.</p><p><a href=\"/pages/livraison\">See delivery details</a></p>",
                         "width": "100%",
                         "max_width": "normal",
                         "alignment": "left",

@@ -5,7 +5,7 @@
       "settings": {
         "eyebrow": "Good to know",
         "title": "Delivery and pickup",
-        "subtitle": "<p>Pick up your furniture for free at our Longueuil store, or have it delivered to your home. Delivery costs are calculated at checkout based on your address.</p>",
+        "subtitle": "<p>Pick up your furniture for free at our Longueuil store, or have it delivered to your home: $175 within 30 km, free from $3,000. Beyond 30 km, call us for a quote before you order.</p>",
         "height": 32
       }
     },
@@ -40,14 +40,14 @@
           "type": "faq",
           "settings": {
             "question": "How are delivery costs calculated?",
-            "answer": "<p>Based on the distance from our Longueuil store (1138 Marie-Victorin Blvd.) to your address. The exact amount is shown at checkout, before you pay.</p>"
+            "answer": "<p>Within 30 km of our Longueuil store (1138 Marie-Victorin Blvd.), delivery is a flat $175, and free on purchases of $3,000 or more. Beyond 30 km, the price depends on your address: call us at <a href=\"tel:+14503210565\">450 321-0565</a> for a quote before you order.</p>"
           }
         },
         "q3": {
           "type": "faq",
           "settings": {
             "question": "Do you deliver far from Longueuil?",
-            "answer": "<p>Yes. Enter your address at checkout to see the delivery cost for your home.</p>"
+            "answer": "<p>Yes. Beyond 30 km, call us at <a href=\"tel:+14503210565\">450 321-0565</a> before you order and we will give you an exact price. You can also choose “Delivery outside 30 km” at checkout: we call you with the price before delivery.</p>"
           }
         },
         "q4": {
