@@ -38,6 +38,18 @@
         "winter_accent": "#C9A55C"
       }
     },
+    "holiday_notice": {
+      "type": "artemano-notice",
+      "settings": {
+        "title": "Our online store stays open 24/7!",
+        "text": "<p>Browse all our products anytime. Thank you for your trust, and have a wonderful holiday season!</p>",
+        "button_label": "Shop all products",
+        "button_link": "/collections/all",
+        "background_color": "#0E1A2E",
+        "text_color": "#F7F3EC",
+        "accent_color": "#E9D7A8"
+      }
+    },
     "guarantees": {
       "type": "artemano-guarantees",
       "blocks": {
@@ -214,6 +226,7 @@
   },
   "order": [
     "double_hero",
+    "holiday_notice",
     "guarantees",
     "rooms",
     "best_sellers",

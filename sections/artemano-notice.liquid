@@ -1,0 +1,120 @@
+{%- comment -%}
+  Artemano — bandeau d'avis temporaire (Fêtes, horaire spécial…) : titre, texte, bouton.
+  Pour le retirer : masquer ou supprimer la section dans l'éditeur.
+{%- endcomment -%}
+
+{%- if section.settings.title != blank or section.settings.text != blank -%}
+  <div
+    class="artemano-notice"
+    style="--notice-bg: {{ section.settings.background_color }}; --notice-fg: {{ section.settings.text_color }}; --notice-accent: {{ section.settings.accent_color }};"
+  >
+    <div class="artemano-notice__inner artemano-container">
+      <div class="artemano-notice__body">
+        {%- if section.settings.title != blank -%}
+          <h2 class="artemano-notice__title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="artemano-notice__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <a
+          href="{% render 'artemano-url', url: section.settings.button_link, fallback: routes.all_products_collection_url %}"
+          class="artemano-btn artemano-notice__btn"
+        >
+          {{- section.settings.button_label -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .artemano-notice-section {
+    padding: 4px 4px 0;
+  }
+
+  .artemano-notice {
+    background: var(--notice-bg);
+    color: var(--notice-fg);
+  }
+
+  .artemano-notice__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding-block: 1.75rem;
+  }
+
+  .artemano-notice__title {
+    margin: 0;
+    color: var(--notice-accent);
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .artemano-notice__text {
+    margin-top: 0.5rem;
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .artemano-notice__text p {
+    margin: 0;
+  }
+
+  .artemano-notice__btn {
+    flex: none;
+    background: var(--notice-accent);
+    border-color: var(--notice-accent);
+    color: var(--notice-bg);
+  }
+
+  .artemano-notice__btn:hover {
+    background: var(--notice-fg);
+    border-color: var(--notice-fg);
+    color: var(--notice-bg);
+  }
+
+  @media screen and (max-width: 749px) {
+    .artemano-notice-section {
+      padding-inline: 0;
+    }
+
+    .artemano-notice__inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Bandeau d'avis",
+  "tag": "section",
+  "class": "artemano-notice-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre" },
+    { "type": "richtext", "id": "text", "label": "Texte" },
+    { "type": "text", "id": "button_label", "label": "Bouton" },
+    { "type": "url", "id": "button_link", "label": "Lien du bouton" },
+    { "type": "color", "id": "background_color", "label": "Fond", "default": "#0E1A2E" },
+    { "type": "color", "id": "text_color", "label": "Texte", "default": "#F7F3EC" },
+    { "type": "color", "id": "accent_color", "label": "Titre et bouton", "default": "#E9D7A8" }
+  ],
+  "presets": [
+    {
+      "name": "Bandeau d'avis",
+      "settings": {
+        "title": "Titre de l'avis",
+        "text": "<p>Texte de l'avis.</p>"
+      }
+    }
+  ]
+}
+{% endschema %}
