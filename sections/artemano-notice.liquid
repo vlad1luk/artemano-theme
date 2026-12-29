@@ -3,26 +3,37 @@
   Pour le retirer : masquer ou supprimer la section dans l'éditeur.
 {%- endcomment -%}
 
-{%- if section.settings.title != blank or section.settings.text != blank -%}
+{%- liquid
+  assign n_title = section.settings.title
+  assign n_text = section.settings.text
+  assign n_button = section.settings.button_label
+  if request.locale.iso_code == 'fr'
+    assign n_title = section.settings.title_fr | default: n_title
+    assign n_text = section.settings.text_fr | default: n_text
+    assign n_button = section.settings.button_label_fr | default: n_button
+  endif
+-%}
+
+{%- if n_title != blank or n_text != blank -%}
   <div
     class="artemano-notice"
     style="--notice-bg: {{ section.settings.background_color }}; --notice-fg: {{ section.settings.text_color }}; --notice-accent: {{ section.settings.accent_color }};"
   >
     <div class="artemano-notice__inner artemano-container">
       <div class="artemano-notice__body">
-        {%- if section.settings.title != blank -%}
-          <h2 class="artemano-notice__title">{{ section.settings.title }}</h2>
+        {%- if n_title != blank -%}
+          <h2 class="artemano-notice__title">{{ n_title }}</h2>
         {%- endif -%}
-        {%- if section.settings.text != blank -%}
-          <div class="artemano-notice__text">{{ section.settings.text }}</div>
+        {%- if n_text != blank -%}
+          <div class="artemano-notice__text">{{ n_text }}</div>
         {%- endif -%}
       </div>
-      {%- if section.settings.button_label != blank -%}
+      {%- if n_button != blank -%}
         <a
           href="{% render 'artemano-url', url: section.settings.button_link, fallback: routes.all_products_collection_url %}"
           class="artemano-btn artemano-notice__btn"
         >
-          {{- section.settings.button_label -}}
+          {{- n_button -}}
         </a>
       {%- endif -%}
     </div>
@@ -105,7 +116,11 @@
     { "type": "url", "id": "button_link", "label": "Lien du bouton" },
     { "type": "color", "id": "background_color", "label": "Fond", "default": "#0E1A2E" },
     { "type": "color", "id": "text_color", "label": "Texte", "default": "#F7F3EC" },
-    { "type": "color", "id": "accent_color", "label": "Titre et bouton", "default": "#E9D7A8" }
+    { "type": "color", "id": "accent_color", "label": "Titre et bouton", "default": "#E9D7A8" },
+    { "type": "header", "content": "Version française" },
+    { "type": "text", "id": "title_fr", "label": "Titre (FR)", "info": "Vide : la traduction Shopify est utilisée." },
+    { "type": "richtext", "id": "text_fr", "label": "Texte (FR)" },
+    { "type": "text", "id": "button_label_fr", "label": "Bouton (FR)" }
   ],
   "presets": [
     {

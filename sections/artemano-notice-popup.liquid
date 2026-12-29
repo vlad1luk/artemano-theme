@@ -6,11 +6,22 @@
 {%- endcomment -%}
 
 {%- liquid
+  assign n_title = section.settings.title
+  assign n_text = section.settings.text
+  assign n_button = section.settings.button_label
+  if request.locale.iso_code == 'fr'
+    assign n_title = section.settings.title_fr | default: n_title
+    assign n_text = section.settings.text_fr | default: n_text
+    assign n_button = section.settings.button_label_fr | default: n_button
+  endif
+-%}
+
+{%- liquid
   assign show_notice = section.settings.enabled
   if template.name == 'cart' or template.name == 'password' or template.name == 'gift_card'
     assign show_notice = false
   endif
-  if section.settings.title == blank
+  if n_title == blank
     assign show_notice = false
   endif
 -%}
@@ -29,17 +40,17 @@
       <button type="button" class="artemano-notice-popup__close" data-notice-close aria-label="{{ 'artemano.rdv.close' | t }}">
         <span aria-hidden="true">×</span>
       </button>
-      <h2 class="artemano-notice-popup__title" id="ArtemanoNoticePopupTitle" tabindex="-1" autofocus>{{ section.settings.title }}</h2>
-      {%- if section.settings.text != blank -%}
-        <div class="artemano-notice-popup__text">{{ section.settings.text }}</div>
+      <h2 class="artemano-notice-popup__title" id="ArtemanoNoticePopupTitle" tabindex="-1" autofocus>{{ n_title }}</h2>
+      {%- if n_text != blank -%}
+        <div class="artemano-notice-popup__text">{{ n_text }}</div>
       {%- endif -%}
-      {%- if section.settings.button_label != blank -%}
+      {%- if n_button != blank -%}
         <a
           href="{% render 'artemano-url', url: section.settings.button_link, fallback: routes.all_products_collection_url %}"
           class="artemano-btn artemano-notice-popup__btn"
           data-notice-close
         >
-          {{- section.settings.button_label -}}
+          {{- n_button -}}
         </a>
       {%- endif -%}
     </div>
@@ -218,7 +229,11 @@
     { "type": "url", "id": "button_link", "label": "Lien du bouton" },
     { "type": "color", "id": "background_color", "label": "Fond", "default": "#0E1A2E" },
     { "type": "color", "id": "text_color", "label": "Texte", "default": "#F7F3EC" },
-    { "type": "color", "id": "accent_color", "label": "Titre et bouton", "default": "#E9D7A8" }
+    { "type": "color", "id": "accent_color", "label": "Titre et bouton", "default": "#E9D7A8" },
+    { "type": "header", "content": "Version française" },
+    { "type": "text", "id": "title_fr", "label": "Titre (FR)", "info": "Vide : la traduction Shopify est utilisée." },
+    { "type": "richtext", "id": "text_fr", "label": "Texte (FR)" },
+    { "type": "text", "id": "button_label_fr", "label": "Bouton (FR)" }
   ],
   "presets": [{ "name": "Fenêtre d'avis" }]
 }

@@ -63,7 +63,10 @@
         "button_link": "/collections/all",
         "background_color": "#0E1A2E",
         "text_color": "#F7F3EC",
-        "accent_color": "#E9D7A8"
+        "accent_color": "#E9D7A8",
+        "title_fr": "Notre magasin est fermé du 29 décembre au 14 janvier",
+        "text_fr": "<p>Notre boutique en ligne reste ouverte 24 h/24, 7 j/7 ! Découvrez tous nos produits en tout temps.</p><p>Merci de votre confiance et passez un merveilleux temps des Fêtes !</p>",
+        "button_label_fr": "Voir tous nos produits"
       }
     },
     "artemano_popup": {

@@ -3,6 +3,13 @@
   Liens à gauche, annonce au centre, langues à droite.
 {%- endcomment -%}
 
+{%- liquid
+  assign announcement = section.settings.announcement
+  if request.locale.iso_code == 'fr'
+    assign announcement = section.settings.announcement_fr | default: announcement
+  endif
+-%}
+
 <div
   class="artemano-utility"
   style="--utility-bg: {{ section.settings.background_color }}; --utility-fg: {{ section.settings.text_color }};"
@@ -16,9 +23,9 @@
 
     <p class="artemano-utility__announcement">
       {%- if section.settings.announcement_link != blank -%}
-        <a href="{% render 'artemano-url', url: section.settings.announcement_link %}">{{ section.settings.announcement }}</a>
+        <a href="{% render 'artemano-url', url: section.settings.announcement_link %}">{{ announcement }}</a>
       {%- else -%}
-        {{ section.settings.announcement }}
+        {{ announcement }}
       {%- endif -%}
     </p>
 
@@ -150,6 +157,12 @@
       "id": "announcement",
       "label": "Annonce",
       "default": "Ramassage gratuit à notre magasin de Longueuil"
+    },
+    {
+      "type": "text",
+      "id": "announcement_fr",
+      "label": "Annonce (FR)",
+      "info": "Vide : la traduction Shopify est utilisée."
     },
     {
       "type": "url",
