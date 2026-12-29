@@ -32,7 +32,7 @@
         "left_interval": 6,
         "right_image": "shopify://shop_images/Slide_13.jpg",
         "winter_enabled": true,
-        "winter_snow": true,
+        "winter_snow": false,
         "winter_tint": "#0E1A2E",
         "winter_tint_opacity": 55,
         "winter_accent": "#C9A55C"
@@ -41,8 +41,8 @@
     "holiday_notice": {
       "type": "artemano-notice",
       "settings": {
-        "title": "Our online store stays open 24/7!",
-        "text": "<p>Browse all our products anytime. Thank you for your trust, and have a wonderful holiday season!</p>",
+        "title": "Our store is closed from December 29 to January 14",
+        "text": "<p>Our online store stays open 24/7! Browse all our products anytime. Thank you for your trust, and have a wonderful holiday season!</p>",
         "button_label": "Shop all products",
         "button_link": "/collections/all",
         "background_color": "#0E1A2E",

@@ -163,6 +163,9 @@
         return;
       }
 
+      // Un avis temporaire s'affiche sur cette page : l'infolettre attend la suivante
+      if (window.artemanoNoticeActive) return;
+
       if (dialog.dataset.mobile === 'false' && window.matchMedia('(max-width: 749px)').matches) return;
 
       var stored = read();

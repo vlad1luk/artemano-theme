@@ -51,6 +51,21 @@
         "c3"
       ]
     },
+    "notice_popup": {
+      "type": "artemano-notice-popup",
+      "settings": {
+        "enabled": true,
+        "end_date": "2027-01-14",
+        "delay": 1,
+        "title": "Our store is closed from December 29 to January 14",
+        "text": "<p>Our online store stays open 24/7! Browse all our products anytime.</p><p>Thank you for your trust, and have a wonderful holiday season!</p>",
+        "button_label": "Shop all products",
+        "button_link": "/collections/all",
+        "background_color": "#0E1A2E",
+        "text_color": "#F7F3EC",
+        "accent_color": "#E9D7A8"
+      }
+    },
     "artemano_popup": {
       "type": "artemano-newsletter-popup",
       "settings": {
@@ -73,6 +88,7 @@
   },
   "order": [
     "artemano_footer",
+    "notice_popup",
     "artemano_popup"
   ]
 }

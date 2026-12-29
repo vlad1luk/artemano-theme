@@ -1,0 +1,225 @@
+{%- comment -%}
+  Artemano — fenêtre d'avis temporaire (fermeture, horaire des Fêtes…).
+  - S'ouvre une seule fois par visiteur pour un avis donné (mémorisé dans le navigateur).
+  - Cesse de s'afficher d'elle-même après la date de fin (heure de Montréal).
+  - Ne s'affiche pas au panier. La fenêtre d'infolettre attend la page suivante quand cet avis s'affiche.
+{%- endcomment -%}
+
+{%- liquid
+  assign show_notice = section.settings.enabled
+  if template.name == 'cart' or template.name == 'password' or template.name == 'gift_card'
+    assign show_notice = false
+  endif
+  if section.settings.title == blank
+    assign show_notice = false
+  endif
+-%}
+
+{%- if show_notice -%}
+  <dialog
+    id="ArtemanoNoticePopup"
+    class="artemano-notice-popup"
+    aria-labelledby="ArtemanoNoticePopupTitle"
+    data-delay="{{ section.settings.delay }}"
+    data-end="{{ section.settings.end_date | strip | escape }}"
+    data-design-mode="{{ request.design_mode }}"
+    style="--notice-bg: {{ section.settings.background_color }}; --notice-fg: {{ section.settings.text_color }}; --notice-accent: {{ section.settings.accent_color }};"
+  >
+    <div class="artemano-notice-popup__body">
+      <button type="button" class="artemano-notice-popup__close" data-notice-close aria-label="{{ 'artemano.rdv.close' | t }}">
+        <span aria-hidden="true">×</span>
+      </button>
+      <h2 class="artemano-notice-popup__title" id="ArtemanoNoticePopupTitle" tabindex="-1" autofocus>{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="artemano-notice-popup__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a
+          href="{% render 'artemano-url', url: section.settings.button_link, fallback: routes.all_products_collection_url %}"
+          class="artemano-btn artemano-notice-popup__btn"
+          data-notice-close
+        >
+          {{- section.settings.button_label -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var dialog = document.getElementById('ArtemanoNoticePopup');
+      if (!dialog || dialog.dataset.ready) return;
+      dialog.dataset.ready = '1';
+
+      var KEY = 'artemano-notice';
+      var end = dialog.dataset.end;
+      var id = end || 'avis';
+
+      function open() {
+        if (dialog.open) return;
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
+      }
+      function close() {
+        try { localStorage.setItem(KEY, id); } catch (e) {}
+        if (dialog.open && typeof dialog.close === 'function') dialog.close();
+        else dialog.removeAttribute('open');
+      }
+
+      dialog.addEventListener('click', function (event) {
+        if (event.target.closest('[data-notice-close]') || event.target === dialog) close();
+      });
+      dialog.addEventListener('cancel', function (event) {
+        event.preventDefault();
+        close();
+      });
+
+      // Éditeur de thème : visible seulement quand la section est sélectionnée
+      if (dialog.dataset.designMode === 'true') {
+        document.addEventListener('shopify:section:select', function (e) {
+          if (e.target.contains(dialog)) open();
+        });
+        document.addEventListener('shopify:section:deselect', function () {
+          if (dialog.open) dialog.close();
+        });
+        return;
+      }
+
+      if (/^\d{4}-\d{2}-\d{2}$/.test(end)) {
+        var parts = {};
+        new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' })
+          .formatToParts(new Date())
+          .forEach(function (p) { parts[p.type] = p.value; });
+        if (parts.year + '-' + parts.month + '-' + parts.day > end) return;
+      }
+
+      try { if (localStorage.getItem(KEY) === id) return; } catch (e) {}
+
+      // Réserve la page : la fenêtre d'infolettre attendra la prochaine
+      window.artemanoNoticeActive = true;
+
+      setTimeout(function () {
+        // Pas par-dessus une autre fenêtre déjà ouverte (panier, rendez-vous, menu…)
+        if (document.querySelector('dialog[open]')) return;
+        open();
+      }, (parseInt(dialog.dataset.delay, 10) || 0) * 1000);
+    })();
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  .artemano-notice-popup {
+    width: min(34rem, 100% - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--artemano-radius, 2px);
+    background: var(--notice-bg);
+    color: var(--notice-fg);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+    overflow: auto;
+  }
+
+  .artemano-notice-popup::backdrop {
+    background: rgb(43 36 32 / 0.55);
+  }
+
+  .artemano-notice-popup__body {
+    position: relative;
+    padding: 3.25rem 2.75rem 2.75rem;
+    text-align: center;
+  }
+
+  .artemano-notice-popup__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 1.625rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .artemano-notice-popup__close:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  .artemano-notice-popup__close:focus-visible,
+  .artemano-notice-popup__btn:focus-visible {
+    outline: 2px solid var(--notice-fg);
+    outline-offset: 2px;
+  }
+
+  .artemano-notice-popup__title {
+    margin: 0;
+    color: var(--notice-accent);
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 4vw, 2.375rem);
+    line-height: 1.15;
+    text-wrap: balance;
+    outline: none;
+  }
+
+  .artemano-notice-popup__text {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .artemano-notice-popup__text p {
+    margin: 0;
+  }
+
+  .artemano-notice-popup__btn {
+    margin-top: 1.75rem;
+    background: var(--notice-accent);
+    border-color: var(--notice-accent);
+    color: var(--notice-bg);
+  }
+
+  .artemano-notice-popup__btn:hover {
+    background: var(--notice-fg);
+    border-color: var(--notice-fg);
+    color: var(--notice-bg);
+  }
+
+  @media screen and (max-width: 749px) {
+    .artemano-notice-popup__body {
+      padding: 3rem 1.5rem 2rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Fenêtre d'avis",
+  "tag": "section",
+  "class": "artemano-notice-popup-section",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Afficher la fenêtre", "default": true },
+    { "type": "text", "id": "end_date", "label": "Dernier jour d'affichage", "info": "Format AAAA-MM-JJ. Vide : pas de fin." },
+    { "type": "range", "id": "delay", "label": "Délai avant l'ouverture", "min": 0, "max": 10, "step": 1, "unit": "s", "default": 1 },
+    { "type": "text", "id": "title", "label": "Titre" },
+    { "type": "richtext", "id": "text", "label": "Texte" },
+    { "type": "text", "id": "button_label", "label": "Bouton" },
+    { "type": "url", "id": "button_link", "label": "Lien du bouton" },
+    { "type": "color", "id": "background_color", "label": "Fond", "default": "#0E1A2E" },
+    { "type": "color", "id": "text_color", "label": "Texte", "default": "#F7F3EC" },
+    { "type": "color", "id": "accent_color", "label": "Titre et bouton", "default": "#E9D7A8" }
+  ],
+  "presets": [{ "name": "Fenêtre d'avis" }]
+}
+{% endschema %}
