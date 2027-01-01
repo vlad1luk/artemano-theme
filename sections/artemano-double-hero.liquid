@@ -32,6 +32,14 @@
       assign b1_link = section.settings[k_b1_link]
       assign b2_label = section.settings[k_b2_label]
       assign b2_link = section.settings[k_b2_link]
+      if request.locale.iso_code == 'fr'
+        assign k_eyebrow_fr = side | append: '_eyebrow_fr'
+        assign k_title_fr = side | append: '_title_fr'
+        assign k_b1_label_fr = side | append: '_button_label_fr'
+        assign eyebrow = section.settings[k_eyebrow_fr] | default: eyebrow
+        assign title = section.settings[k_title_fr] | default: title
+        assign b1_label = section.settings[k_b1_label_fr] | default: b1_label
+      endif
       assign image_alt = image.alt | default: title | escape
 
       if side == 'left'
@@ -534,6 +542,13 @@
     { "type": "url", "id": "right_button_link", "label": "Lien du bouton 1" },
     { "type": "text", "id": "right_button2_label", "label": "Bouton 2" },
     { "type": "url", "id": "right_button2_link", "label": "Lien du bouton 2" },
+    { "type": "header", "content": "Version française" },
+    { "type": "text", "id": "left_eyebrow_fr", "label": "Gauche : étiquette (FR)", "info": "Vide : la traduction Shopify est utilisée." },
+    { "type": "text", "id": "left_title_fr", "label": "Gauche : titre (FR)" },
+    { "type": "text", "id": "left_button_label_fr", "label": "Gauche : bouton 1 (FR)" },
+    { "type": "text", "id": "right_eyebrow_fr", "label": "Droite : étiquette (FR)" },
+    { "type": "text", "id": "right_title_fr", "label": "Droite : titre (FR)" },
+    { "type": "text", "id": "right_button_label_fr", "label": "Droite : bouton 1 (FR)" },
     { "type": "header", "content": "Ambiance nuit d'hiver (Noël)" },
     {
       "type": "checkbox",
