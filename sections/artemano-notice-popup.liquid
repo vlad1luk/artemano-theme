@@ -1,6 +1,6 @@
 {%- comment -%}
   Artemano — fenêtre d'avis temporaire (fermeture, horaire des Fêtes…).
-  - S'ouvre une seule fois par visiteur pour un avis donné (mémorisé dans le navigateur).
+  - S'ouvre une fois par jour par visiteur : une fois fermée, elle revient le lendemain (heure de Montréal).
   - Cesse de s'afficher d'elle-même après la date de fin (heure de Montréal).
   - Ne s'affiche pas au panier. La fenêtre d'infolettre attend la page suivante quand cet avis s'affiche.
 {%- endcomment -%}
@@ -64,7 +64,19 @@
 
       var KEY = 'artemano-notice';
       var end = dialog.dataset.end;
-      var id = end || 'avis';
+
+      // Date du jour à Montréal, AAAA-MM-JJ
+      function today() {
+        var parts = {};
+        new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' })
+          .formatToParts(new Date())
+          .forEach(function (p) { parts[p.type] = p.value; });
+        return parts.year + '-' + parts.month + '-' + parts.day;
+      }
+      // Change chaque jour : l'avis fermé hier s'affiche de nouveau
+      function dayId() {
+        return (end || 'avis') + '|' + today();
+      }
 
       function open() {
         if (dialog.open) return;
@@ -72,7 +84,7 @@
         else dialog.setAttribute('open', '');
       }
       function close() {
-        try { localStorage.setItem(KEY, id); } catch (e) {}
+        try { localStorage.setItem(KEY, dayId()); } catch (e) {}
         if (dialog.open && typeof dialog.close === 'function') dialog.close();
         else dialog.removeAttribute('open');
       }
@@ -96,15 +108,9 @@
         return;
       }
 
-      if (/^\d{4}-\d{2}-\d{2}$/.test(end)) {
-        var parts = {};
-        new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' })
-          .formatToParts(new Date())
-          .forEach(function (p) { parts[p.type] = p.value; });
-        if (parts.year + '-' + parts.month + '-' + parts.day > end) return;
-      }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(end) && today() > end) return;
 
-      try { if (localStorage.getItem(KEY) === id) return; } catch (e) {}
+      try { if (localStorage.getItem(KEY) === dayId()) return; } catch (e) {}
 
       // Réserve la page : la fenêtre d'infolettre attendra la prochaine
       window.artemanoNoticeActive = true;
